@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TECHZONE Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ===== CSS Variables ===== */
+:root {
+  --blue-1: #dbeafe;
+  --blue-2: #93c5fd;
+  --blue-3: #60a5fa;
+  --blue-4: #3b82f6;
+  --blue-5: #2563eb;
+  --blue-6: #1d4ed8;
+  --blue-7: #1e3a5f;
+  --blue-8: #0f2240;
+  --blue-9: #081428;
+
+  --sidebar-w: 270px;
+  --radius: 14px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(160deg, var(--blue-8) 0%, var(--blue-9) 60%, #040d1a 100%);
+  min-height: 100vh;
+  padding-bottom: 90px;
+  color: #e2e8f0;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--blue-9); }
+::-webkit-scrollbar-thumb { background: var(--blue-5); border-radius: 10px; }
+
+/* ===== TOPBAR ===== */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 60px;
+  background: rgba(8, 20, 40, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 1000;
+}
+
+.topbar-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  background: linear-gradient(90deg, var(--blue-3), #a5b4fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
+
+.topbar-logo span {
+  display: inline-block;
+  background: var(--blue-5);
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  -webkit-text-fill-color: white;
+  color: white;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-left: 3px;
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  vertical-align: middle;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.topbar-btn {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: var(--blue-3);
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar-btn:hover {
+  background: var(--blue-5);
+  color: white;
+  border-color: var(--blue-5);
+  transform: translateY(-1px);
+}
+
+/* ===== MENU DROPDOWN ===== */
+.menu-box {
+  position: fixed;
+  top: 68px;
+  right: 15px;
+  background: var(--blue-8);
+  border: 1px solid rgba(59,130,246,0.25);
+  border-radius: 12px;
+  padding: 10px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 2000;
+  min-width: 160px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.menu-box.open { display: flex; animation: fadeSlide 0.2s ease; }
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.menu-box a {
+  text-decoration: none;
+  color: #cbd5e1;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  transition: var(--transition);
+}
+
+.menu-box a:hover {
+  background: var(--blue-5);
+  color: white;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  margin-top: 70px;
+  padding: 24px 20px;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  gap: 24px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: sticky;
+  top: 78px;
+  height: fit-content;
+  background: rgba(15, 34, 64, 0.7);
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: var(--radius);
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.sidebar.hidden {
+  transform: translateX(-110%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Logo inside sidebar */
+.sidebar-logo {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid rgba(59,130,246,0.15);
+  background: linear-gradient(135deg, rgba(37,99,235,0.25), rgba(29,78,216,0.1));
+}
+
+.sidebar-logo-text {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  background: linear-gradient(135deg, #93c5fd, #60a5fa, #a5b4fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 3px;
+  display: block;
+  line-height: 1;
+}
+
+.sidebar-logo-sub {
+  font-size: 0.7rem;
+  color: var(--blue-3);
+  letter-spacing: 2px;
+  margin-top: 4px;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+.sidebar-logo-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--blue-5), var(--blue-6));
+  color: white;
+  font-size: 0.6rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Sidebar heading */
+.sidebar-heading {
+  padding: 14px 18px 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: var(--blue-3);
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* Sidebar stats */
+.sidebar-stats {
+  margin: 0 12px 12px;
+  background: rgba(37,99,235,0.1);
+  border: 1px solid rgba(59,130,246,0.15);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--blue-3);
+}
+
+.stat-label { color: #94a3b8; font-size: 0.7rem; }
+
+/* Lesson links */
+.lessons-list {
+  padding: 0 12px 16px;
+  max-height: 380px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lesson-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 13px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid transparent;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #94a3b8;
+  font-size: 0.83rem;
+  transition: var(--transition);
+}
+
+.lesson-link:hover {
+  background: rgba(37,99,235,0.2);
+  border-color: rgba(59,130,246,0.3);
+  color: white;
+  transform: translateX(4px);
+}
+
+.lesson-link.done {
+  background: linear-gradient(90deg, rgba(37,99,235,0.3), rgba(29,78,216,0.15));
+  border-color: rgba(59,130,246,0.35);
+  color: var(--blue-2);
+}
+
+.lesson-link .check-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(59,130,246,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.lesson-link.done .check-icon {
+  background: var(--blue-5);
+  border-color: var(--blue-5);
+  color: white;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content { display: flex; flex-direction: column; gap: 20px; }
+
+/* ===== LESSON CARD ===== */
+.lesson {
+  background: rgba(15, 34, 64, 0.6);
+  border: 1px solid rgba(59,130,246,0.15);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+  backdrop-filter: blur(10px);
+  animation: cardIn 0.4s ease both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.lesson:hover {
+  border-color: rgba(59,130,246,0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(37,99,235,0.2);
+}
+
+.lesson.completed {
+  border-color: rgba(59,130,246,0.4);
+  background: rgba(37,99,235,0.08);
+}
+
+/* Lesson header */
+.lesson-header {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(59,130,246,0.1);
+}
+
+.lesson-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--blue-5), var(--blue-6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.lesson-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+}
+
+.lesson-badge {
+  margin-left: auto;
+  font-size: 0.68rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.2);
+  color: var(--blue-3);
+  white-space: nowrap;
+}
+
+.lesson-badge.done-badge {
+  background: rgba(37,99,235,0.25);
+  border-color: var(--blue-4);
+  color: var(--blue-2);
+}
+
+/* Video */
+.video-wrap {
+  position: relative;
+  background: #000;
+}
+
+video {
+  width: 100%;
+  display: block;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+/* Tip */
+.tips {
+  margin: 14px 18px;
+  padding: 11px 15px;
+  background: rgba(37,99,235,0.1);
+  border-left: 3px solid var(--blue-4);
+  border-radius: 8px;
+  font-size: 0.83rem;
+  color: var(--blue-2);
+  direction: rtl;
+}
+
+/* ===== EXAM BUTTON ===== */
+.exam-wrap {
+  display: none;
+  padding: 10px 0;
+}
+
+#examBtn {
+  background: linear-gradient(135deg, var(--blue-5), var(--blue-6));
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  box-shadow: 0 8px 30px rgba(37,99,235,0.4);
+  width: 100%;
+}
+
+#examBtn:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 14px 40px rgba(37,99,235,0.5);
+}
+
+/* ===== RESET BUTTON ===== */
+#resetBtn {
+  background: rgba(220,38,38,0.1);
+  border: 1px solid rgba(220,38,38,0.3);
+  color: #f87171;
+  padding: 9px 20px;
+  border-radius: 9px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+#resetBtn:hover {
+  background: rgba(220,38,38,0.2);
+  border-color: #f87171;
+  transform: translateY(-1px);
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-container {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(8, 20, 40, 0.92);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(59,130,246,0.2);
+  padding: 10px 24px;
+  z-index: 900;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.progress-top strong {
+  font-family: 'Syne', sans-serif;
+  color: var(--blue-3);
+  font-size: 1rem;
+}
+
+.bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(59,130,246,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--blue-4), var(--blue-5), #818cf8);
+  border-radius: 20px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 12px rgba(59,130,246,0.5);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .sidebar {
+    position: fixed;
+    top: 60px; left: 0;
+    width: 260px;
+    height: calc(100vh - 60px);
+    z-index: 800;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+  .lessons-list { max-height: unset; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-logo">TECH<span>PRO</span>ZONE</div>
+  <div class="topbar-actions">
+    <button class="topbar-btn" id="sidebarBtn">📚 Courses</button>
+    <button class="topbar-btn" id="menuBtn">☰ Menu</button>
+    <button id="resetBtn">🔄 Reset</button>
+  </div>
+</div>
+
+<!-- MENU DROPDOWN -->
+<div id="menuBox" class="menu-box">
+  <a href="index.html">🏠 Home</a>
+  <a href="tracks.html">🛤 Tracks</a>
+  <a href="Cybersecurity.html"> Cyber Securit</a>
+  <a href="HTML.HTML"> HTML</a>
+  <a href="Css.html"> Css</a>
+  <a href="javais.html"> JS</a>
+  
+
+</div>
+
+<!-- LAYOUT -->
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+
+    <!-- LOGO -->
+    <div class="sidebar-logo">
+      <span class="sidebar-logo-text">TECHZONE</span>
+      <div class="sidebar-logo-sub">Learning Platform</div>
+      <span class="sidebar-logo-badge">⚡ PRO TRACK</span>
+    </div>
+
+    <div class="sidebar-heading">Course Content</div>
+
+    <!-- STATS -->
+    <div class="sidebar-stats">
+      <div>
+        <div class="stat-val" id="statDone">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+      <div style="color: rgba(59,130,246,0.3); font-size:1.2rem">|</div>
+      <div>
+        <div class="stat-val">15</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div style="color: rgba(59,130,246,0.3); font-size:1.2rem">|</div>
+      <div>
+        <div class="stat-val" id="statPct">0%</div>
+        <div class="stat-label">Progress</div>
+      </div>
+    </div>
+
+    <!-- LESSON LINKS -->
+    <div class="lessons-list" id="lessonLinks"></div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content" id="mainContent"></div>
+
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-container">
+  <div class="progress-top">
+    <span>Course Progress</span>
+    <strong><span id="percent">0</span>%</strong>
+  </div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+</div>
+
+<script>
+const tipsList = [
+  "✔ Understand well before taking notes",
+  "✔ Practice yourself on the keyboard",
+  "✔ Write a summary in your own words",
+  "✔ Review what you’ve learned",
+  "✔ Stay focused and avoid distractions",
+  "✔ Ask “why,” not just “how”",
+  "✔ Solve exercises after every lesson",
+  "✔ Don’t memorize — understand",
+  "✔ Repeat the content more than once",
+  "✔ Study in spaced intervals",
+  "✔ Focus on the basics first",
+  "✔ Apply everything you learn",
+  "✔ Use pen and paper for drawing",
+  "✔ Connect new information to what you already know",
+  "✔ Review every week so you don’t forget",
+];
+const totalLessons = 15;
+let completed = JSON.parse(localStorage.getItem("tz_done")) || [];
+
+/* Build sidebar links */
+const linksContainer = document.getElementById("lessonLinks");
+for (let i = 1; i <= totalLessons; i++) {
+  const a = document.createElement("a");
+  a.href = `#l${i}`;
+  a.className = "lesson-link";
+  a.id = `link${i}`;
+  a.innerHTML = `
+    <span>Lesson ${i}</span>
+    <span class="check-icon" id="check${i}"></span>
+  `;
+  linksContainer.appendChild(a);
+}
+
+/* Build lesson cards */
+const main = document.getElementById("mainContent");
+for (let i = 1; i <= totalLessons; i++) {
+  const div = document.createElement("div");
+  div.className = "lesson";
+  div.id = `l${i}`;
+  div.style.animationDelay = `${(i - 1) * 0.04}s`;
+  div.innerHTML = `
+    <div class="lesson-header">
+      <div class="lesson-num">${i}</div>
+      <div class="lesson-title">Lesson ${i}</div>
+      <div class="lesson-badge" id="badge${i}">Not started</div>
+    </div>
+    <div class="video-wrap">
+      <video id="v${i}" controls>
+        <source src="ntwork/${i}.mp4">
+      </video>
+    </div>
+    <p class="tips">${tipsList[i - 1]}</p>
+  `;
+  main.appendChild(div);
+}
+
+/* Exam & Reset buttons */
+const examWrap = document.createElement("div");
+examWrap.className = "exam-wrap";
+examWrap.id = "examWrap";
+examWrap.innerHTML = `<button id="examBtn" onclick="goToExam()">🎓 Start Final Exam</button>`;
+main.appendChild(examWrap);
+
+/* Update UI */
+function updateProgress() {
+  const pct = Math.floor((completed.length / totalLessons) * 100);
+
+  document.getElementById("percent").textContent = pct;
+  document.getElementById("fill").style.width = pct + "%";
+  document.getElementById("statDone").textContent = completed.length;
+  document.getElementById("statPct").textContent = pct + "%";
+
+  if (pct >= 70) document.getElementById("examWrap").style.display = "block";
+
+  for (let i = 1; i <= totalLessons; i++) {
+    const link  = document.getElementById(`link${i}`);
+    const check = document.getElementById(`check${i}`);
+    const card  = document.getElementById(`l${i}`);
+    const badge = document.getElementById(`badge${i}`);
+
+    if (completed.includes(i)) {
+      link.classList.add("done");
+      check.textContent = "✓";
+      card.classList.add("completed");
+      badge.textContent = "✔ Done";
+      badge.classList.add("done-badge");
+    } else {
+      link.classList.remove("done");
+      check.textContent = "";
+      card.classList.remove("completed");
+      badge.textContent = "Not started";
+      badge.classList.remove("done-badge");
+    }
+  }
+
+  localStorage.setItem("tz_done", JSON.stringify(completed));
+}
+
+/* Video ended */
+for (let i = 1; i <= totalLessons; i++) {
+  (function(idx) {
+    document.getElementById(`v${idx}`).addEventListener("ended", () => {
+      if (!completed.includes(idx)) completed.push(idx);
+      updateProgress();
+    });
+  })(i);
+}
+
+/* Menu toggle */
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("menuBox").classList.toggle("open");
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#menuBtn") && !e.target.closest("#menuBox")) {
+    document.getElementById("menuBox").classList.remove("open");
+  }
+});
+
+/* Sidebar toggle */
+document.getElementById("sidebarBtn").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("hidden");
+});
+
+/* Reset */
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("Reset all progress?")) {
+    completed = [];
+    localStorage.removeItem("tz_done");
+    updateProgress();
+  }
+});
+
+function goToExam() { window.location.href = "EN.html"; }
+
+updateProgress();
+</script>
+</body>
+</html>
